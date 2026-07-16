@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="4th Year BA LLB 2026-27 - Oriental College of Law, Sanpada Navi Mumbai - Educational Group Chat Demo" />
+  <title>OCL Chat — 4th Year BA LLB 2026–27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       APP WRAPPER
+  ============================================================ -->
+  <div class="app" id="app">
+
+    <!-- ============================================================
+         LEFT SIDEBAR
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Sidebar Header -->
+      <header class="sidebar-header">
+        <div class="sidebar-header__left">
+          <div class="user-avatar sidebar-header__avatar" id="my-avatar">
+            <img src="assets/profile3.jpg" alt="My Avatar" loading="lazy" />
+          </div>
+          <span class="sidebar-header__title">Messaging</span>
+        </div>
+        <nav class="sidebar-header__actions" aria-label="Header actions">
+          <button class="icon-btn" id="btn-status" aria-label="Status" title="Status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-camera" aria-label="Camera" title="Camera">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-search-toggle" aria-label="Search" title="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-menu" aria-label="Menu" title="More options">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Search Bar -->
+      <div class="search-container" id="search-container">
+        <div class="search-bar">
+          <svg class="search-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-bar__input"
+            placeholder="Search or start new chat"
+            autocomplete="off"
+            aria-label="Search chats"
+          />
+          <button class="search-bar__clear" id="search-clear" aria-label="Clear search" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat List -->
+      <div class="chat-list-wrapper">
+        <ul class="chat-list" id="chat-list" role="listbox" aria-label="Chats">
+          <!-- Populated by script.js -->
+        </ul>
+      </div>
+
+      <!-- Bottom Nav Tabs (mobile style) -->
+      <nav class="sidebar-tabs" aria-label="Navigation tabs">
+        <button class="sidebar-tab sidebar-tab--active" aria-label="Chats" id="tab-chats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Chats</span>
+          <span class="tab-badge" id="tab-badge">22</span>
+        </button>
+        <button class="sidebar-tab" aria-label="Updates" id="tab-updates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>Updates</span>
+        </button>
+        <button class="sidebar-tab" aria-label="Communities" id="tab-communities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Communities</span>
+        </button>
+        <button class="sidebar-tab" aria-label="Calls" id="tab-calls">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 5.55 5.55l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Calls</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ============================================================
+         MAIN CHAT WINDOW
+    ============================================================ -->
+    <main class="chat-window" id="chat-window">
+
+      <!-- Empty State (shown when no chat is selected) -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state__inner">
+          <div class="empty-state__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" fill="rgba(134,150,160,0.08)" stroke="rgba(134,150,160,0.25)" stroke-width="1.5"/>
+              <path d="M32 18c-7.7 0-14 5.8-14 13 0 3.6 1.5 6.8 3.9 9.2L20 46l6.1-1.6A14 14 0 0 0 32 46c7.7 0 14-5.8 14-13s-6.3-15-14-15z" fill="rgba(134,150,160,0.4)"/>
+            </svg>
+          </div>
+          <h2 class="empty-state__title">OCL Chat</h2>
+          <p class="empty-state__subtitle">Select a conversation to start messaging</p>
+          <div class="empty-state__badge">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M8 1a5 5 0 1 0 0 10A5 5 0 0 0 8 1z"/><path d="M8 6v2M8 10h.01"/>
+            </svg>
+            Educational Demo — No real messages are sent
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Chat Container (hidden initially) -->
+      <div class="chat-container" id="chat-container" style="display:none">
+
+        <!-- Chat Header -->
+        <header class="chat-header" id="chat-header">
+          <button class="icon-btn chat-header__back" id="btn-back" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+          <div class="chat-header__info" id="chat-header-info">
+            <div class="chat-header__avatar" id="chat-header-avatar"></div>
+            <div class="chat-header__text">
+              <span class="chat-header__name" id="chat-header-name"></span>
+              <span class="chat-header__subtitle" id="chat-header-subtitle"></span>
+            </div>
+          </div>
+          <nav class="chat-header__actions" aria-label="Chat actions">
+            <button class="icon-btn" id="btn-chat-search" aria-label="Search in chat" title="Search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-call" aria-label="Voice call" title="Voice call">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 5.55 5.55l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-video" aria-label="Video call" title="Video call">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-chat-menu" aria-label="More options" title="More options">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>
+              </svg>
+            </button>
+          </nav>
+        </header>
+
+        <!-- Messages Area -->
+        <div class="messages-area" id="messages-area">
+          <div class="messages-inner" id="messages-inner">
+            <!-- Messages populated by script.js -->
+          </div>
+          <!-- Typing indicator -->
+          <div class="typing-indicator" id="typing-indicator" style="display:none">
+            <div class="typing-bubble">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+          <!-- Scroll to bottom button -->
+          <button class="scroll-bottom-btn" id="scroll-bottom-btn" aria-label="Scroll to bottom" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Message Input -->
+        <footer class="message-input-area" id="message-input-area">
+          <button class="icon-btn input-btn" id="btn-emoji" aria-label="Emoji" title="Emoji">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="15" cy="9" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+          <button class="icon-btn input-btn" id="btn-attach" aria-label="Attach file" title="Attach">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </button>
+          <div class="message-input-wrapper">
+            <div
+              class="message-input"
+              id="message-input"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="false"
+              aria-label="Type a message"
+              data-placeholder="Type a message"
+              spellcheck="true"
+            ></div>
+          </div>
+          <button class="icon-btn input-btn" id="btn-camera-input" aria-label="Camera" title="Camera">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </button>
+          <button class="icon-btn input-btn send-btn" id="btn-send" aria-label="Send or Record" title="Send message">
+            <!-- Mic icon (default) -->
+            <svg class="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+            <!-- Send icon (shown when typing) -->
+            <svg class="icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </footer>
+
+      </div><!-- /.chat-container -->
+    </main>
+
+  </div><!-- /#app -->
+
+  <script src="script.js"></script>
+</body>
+</html>
